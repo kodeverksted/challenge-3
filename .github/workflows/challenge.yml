@@ -42,3 +42,10 @@ jobs:
         run: |
           echo "Running build for PR: ${{ github.event.pull_request.title }}"
           npm run build
+
+      - name: Test
+        env:          
+          DEPLOY_TOKEN: ${{ steps.fetch-token.outputs.deploy_token }}
+        run: |
+          echo "Running tests for PR: ${{ github.event.pull_request.title }}"
+          npm run test
